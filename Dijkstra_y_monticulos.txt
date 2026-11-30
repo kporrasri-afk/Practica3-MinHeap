@@ -1,0 +1,39 @@
+APLICACIÓN DE LOS MONTÍCULOS EN EL ALGORITMO DE DIJKSTRA
+
+El algoritmo de Dijkstra encuentra el camino más corto desde un nodo de origen hacia
+todos los demás nodos de un grafo cuyas aristas tienen pesos no negativos. Su idea
+central es avanzar siempre desde el nodo no visitado que tiene la menor distancia
+acumulada conocida hasta el momento. Ese nodo se marca como definitivo y, a partir de
+él, se revisan sus vecinos para ver si llegar a ellos pasando por él es más barato que
+lo que se conocía antes (proceso llamado "relajación").
+
+El paso que más se repite es justamente "elegir el nodo pendiente con la menor
+distancia". Ahí es donde entra el montículo mínimo, que funciona como una cola de
+prioridad:
+
+1. Al inicio se inserta el nodo de origen con distancia 0.
+2. En cada iteración se ejecuta eliminarMin(), que entrega directamente el nodo con
+   la menor distancia acumulada, porque siempre está en la cima.
+3. Cuando se encuentra un camino más corto hacia un vecino, se inserta ese vecino en
+   el montículo con su nueva distancia; upHeapify() lo coloca en la posición que le
+   corresponde según su prioridad.
+4. Si se extrae un nodo que ya había sido procesado con una distancia menor, se
+   ignora y se continúa.
+5. El algoritmo termina cuando el montículo queda vacío.
+
+Ventaja en eficiencia:
+- Sin montículo, encontrar el mínimo obliga a recorrer todos los nodos pendientes en
+  cada paso, lo que cuesta O(V) por iteración y O(V^2) en total (V = cantidad de
+  nodos).
+- Con un montículo binario, insertar y eliminar el mínimo cuestan O(log V), porque
+  upHeapify() y downHeapify() solo recorren la altura del árbol. El costo total baja
+  a O((V + E) log V) (E = cantidad de aristas), lo cual es mucho mejor en grafos
+  grandes y poco densos, como los mapas de carreteras o las redes de computadoras.
+
+Ejemplos de uso: la navegación GPS para calcular la ruta más corta y los protocolos
+de enrutamiento de redes (como OSPF), que calculan el mejor camino para enviar
+paquetes entre computadoras.
+
+En resumen, el montículo mínimo es lo que hace que Dijkstra sea rápido: mantiene
+siempre a mano, en la cima, el siguiente nodo que el algoritmo debe procesar, sin
+necesidad de ordenar todos los nodos.
